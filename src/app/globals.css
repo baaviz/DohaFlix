@@ -55,7 +55,7 @@
   --card-foreground: oklch(0.97 0.005 260);
   --popover: oklch(0.11 0.008 260);
   --popover-foreground: oklch(0.97 0.005 260);
-  --primary: oklch(0.75 0.15 45);
+  --primary: oklch(68.419% 0.24535 317.316);
   --primary-foreground: oklch(0.1 0.005 260);
   --surface: oklch(0.13 0.006 260);
   --surface-elevated: oklch(0.18 0.008 260);
@@ -68,8 +68,8 @@
   --destructive: oklch(0.6 0.2 25);
   --border: oklch(0.2 0.008 260);
   --input: oklch(0.18 0.008 260);
-  --ring: oklch(0.75 0.15 45);
-  --chart-1: oklch(0.75 0.15 45);
+  --ring: oklch(68.419% 0.24535 317.316);
+  --chart-1: oklch(68.419% 0.24535 317.316);
   --chart-2: oklch(0.65 0.15 180);
   --chart-3: oklch(0.55 0.15 300);
   --chart-4: oklch(0.7 0.12 120);
@@ -77,21 +77,23 @@
   --radius: 0.75rem;
   --sidebar: oklch(0.09 0.005 260);
   --sidebar-foreground: oklch(0.97 0.005 260);
-  --sidebar-primary: oklch(0.75 0.15 45);
+  --sidebar-primary: oklch(68.419% 0.24535 317.316);
   --sidebar-primary-foreground: oklch(0.1 0.005 260);
   --sidebar-accent: oklch(0.16 0.01 260);
   --sidebar-accent-foreground: oklch(0.95 0.005 260);
   --sidebar-border: oklch(0.2 0.008 260);
-  --sidebar-ring: oklch(0.75 0.15 45);
+  --sidebar-ring: oklch(68.419% 0.24535 317.316);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }
@@ -107,7 +109,8 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-html, body {
+html,
+body {
   overscroll-behavior: none;
   overscroll-behavior-y: none;
   -webkit-overflow-scrolling: touch;
@@ -125,7 +128,9 @@ body {
 }
 
 /* ─── Prevent accidental text selection on interactive elements ─────── */
-button, a, [role="button"] {
+button,
+a,
+[role="button"] {
   -webkit-user-select: none;
   user-select: none;
 }
@@ -143,14 +148,14 @@ button, a, [role="button"] {
   scroll-padding-left: 1.25rem;
 }
 
-.scroll-snap-x > * {
+.scroll-snap-x>* {
   scroll-snap-align: start;
 }
 
 /* ─── Haptic tap effect ────────────────────────────────────────────── */
 .tap-effect {
   transition: transform 0.12s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              opacity 0.12s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity 0.12s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   will-change: transform;
 }
 
@@ -175,17 +180,20 @@ button, a, [role="button"] {
 
 /* ─── Shimmer animation ────────────────────────────────────────────── */
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    oklch(0.14 0.006 260) 25%,
-    oklch(0.2 0.008 260) 50%,
-    oklch(0.14 0.006 260) 75%
-  );
+  background: linear-gradient(90deg,
+      oklch(0.14 0.006 260) 25%,
+      oklch(0.2 0.008 260) 50%,
+      oklch(0.14 0.006 260) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
   border-radius: 0.5rem;
@@ -211,6 +219,7 @@ button, a, [role="button"] {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
